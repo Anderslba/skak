@@ -1,0 +1,20 @@
+{
+  "name": "skak",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Anderslba/skak#readme",
+  "bugs": {
+    "url": "https://github.com/Anderslba/skak/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anderslba/skak.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "board.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
