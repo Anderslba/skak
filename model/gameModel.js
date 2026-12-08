@@ -17,6 +17,10 @@ export class Game {
                 this.#board[row][col] = field;
             }
         }
+
+        for (let col = 0; col < 8; col++) {
+            this.#board[6][col].setPiece()
+        }
     }
 
     print() {
