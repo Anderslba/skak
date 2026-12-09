@@ -105,8 +105,10 @@ function createPiece(svgName) {
 
 function main() {
     
-    const game = new Game();
+    const game = Game();
     game.print()
+
+    console.log(game.__proto__)
 }
 
 main();

@@ -1,37 +1,36 @@
 import { Field } from "./fieldModel.js";
 
-export class Game {
-    #board;
+export function Game() {
+    const newGame = {};
 
-    constructor() {
-        
-        this.#board = new Array(8);
-        for (let i = 0; i < 8; i++) {
-            this.#board[i] = new Array(8);
-        }
+    let board = [];
+    for (let i = 0; i < 8; i++) {
+        board[i] = [];
+    }
 
-        for (let row = 7; row >= 0; row--) {
-            for (let col = 0; col < 8; col++) {
-                let fieldId = String.fromCharCode(col + 97) + (row + 1);
-                let field = new Field(fieldId);
-                this.#board[row][col] = field;
-            }
-        }
-
+    for (let row = 7; row >= 0; row--) {
         for (let col = 0; col < 8; col++) {
-            this.#board[6][col].setPiece()
+            let fieldId = String.fromCharCode(col + 97) + (row + 1);
+            let field = new Field(fieldId);
+            board[row][col] = field;
         }
     }
 
-    print() {
-        for (let row = 7; row >= 0; row--) {
+    for (let col = 0; col < 8; col++) {
+        board[6][col].setPiece();
+    };
+
+    newGame.board = board;
+    newGame.print = function () {
+        board.forEach((row) => {
             let rowStr = "";
-            for (let col = 0; col < 8; col++) {
-                rowStr += this.#board[row][col].getId() + " "
-            }
+            row.forEach((field) => {
+                rowStr += field.getId()+ " ";
+            })
             console.log(rowStr);
-        }
+        })
     }
+    Object.setPrototypeOf(newGame, Game.prototype);
 
-
+    return newGame;
 }

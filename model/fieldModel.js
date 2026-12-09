@@ -1,20 +1,21 @@
-export class Field {
-    #id;
-    #piece;
+export function Field(id) {
+    let newField = {};
 
-    constructor(id) {
-        this.#id = id;
+    newField.id = id;
+
+    newField.getId = function() {
+        return id;
     }
 
-    getPiece() {
-        return this.#piece;
+    newField.setPiece = function (piece) {
+        newField.piece = piece;
     }
 
-    setPiece(piece) {
-        this.#piece = piece; 
+    newField.getPiece = function() {
+        return newField.piece;
     }
 
-    getId() {
-        return this.#id;
-    }
+    Object.setPrototypeOf(newField, Field.prototype)
+
+    return newField;
 }
