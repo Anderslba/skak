@@ -1,8 +1,11 @@
 class Piece {
-    #name;
     #position
 
-    constructor(name, position) {
+    constructor(position) {
+        this.#position = position;
+    }
 
+    getPosition() {
+        return this.#position;
     }
 }
